@@ -1,0 +1,51 @@
+{
+    "name": "imhcode/laravel",
+    "description": "Laravel package for LocalVector semantic search engine (Scout driver + observer + Artisan)",
+    "license": "MIT",
+    "type": "library",
+    "keywords": ["laravel", "scout", "semantic-search", "vector", "localvector"],
+    "homepage": "https://github.com/imhcode/localvector-laravel",
+    "require": {
+        "php": ">=8.2",
+        "illuminate/contracts": "^10.0 || ^11.0",
+        "illuminate/support": "^10.0 || ^11.0",
+        "illuminate/database": "^10.0 || ^11.0",
+        "illuminate/console": "^10.0 || ^11.0",
+        "illuminate/pagination": "^10.0 || ^11.0",
+        "laravel/scout": "^10.0",
+        "imhcode/sdk": "*@dev"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0 || ^11.0",
+        "orchestra/testbench": "^8.0 || ^9.0",
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "LocalVector\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LocalVector\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LocalVector\\Laravel\\LocalVectorServiceProvider"
+            ],
+            "aliases": {
+                "LocalVector": "LocalVector\\Laravel\\Facades\\LocalVector"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
